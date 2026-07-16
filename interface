@@ -1,0 +1,89 @@
+from tarefas import *
+
+
+def menu():
+
+    while True:
+
+        print("\n===== GERENCIADOR DE TAREFAS =====")
+        print("1 - Criar tarefa")
+        print("2 - Listar tarefas")
+        print("3 - Concluir tarefa")
+        print("4 - Editar tarefa")
+        print("5 - Excluir tarefa")
+        print("6 - Sair")
+
+        opcao = input("\nEscolha uma opção: ")
+
+        if opcao == "1":
+
+            titulo = input("Título: ")
+            descricao = input("Descrição: ")
+
+            criar_tarefa(titulo, descricao)
+
+            print("Tarefa criada!")
+
+        elif opcao == "2":
+
+            tarefas = listar_tarefas()
+
+            if not tarefas:
+                print("Nenhuma tarefa cadastrada.")
+
+            else:
+                for tarefa in tarefas:
+
+                    status = "✔ Concluída" if tarefa["concluida"] else "⏳ Pendente"
+
+                    print(
+                        f"\nID: {tarefa['id']}"
+                        f"\nTítulo: {tarefa['titulo']}"
+                        f"\nDescrição: {tarefa['descricao']}"
+                        f"\nStatus: {status}"
+                    )
+
+
+        elif opcao == "3":
+
+            id_tarefa = int(input("ID da tarefa: "))
+
+            concluir_tarefa(id_tarefa)
+
+            print("Tarefa concluída!")
+
+
+        elif opcao == "4":
+
+            id_tarefa = int(input("ID da tarefa: "))
+
+            titulo = input("Novo título: ")
+            descricao = input("Nova descrição: ")
+
+            editar_tarefa(
+                id_tarefa,
+                titulo,
+                descricao
+            )
+
+            print("Tarefa editada!")
+
+
+        elif opcao == "5":
+
+            id_tarefa = int(input("ID da tarefa: "))
+
+            excluir_tarefa(id_tarefa)
+
+            print("Tarefa excluída!")
+
+
+        elif opcao == "6":
+
+            print("Programa encerrado.")
+            break
+
+
+        else:
+
+            print("Opção inválida!")

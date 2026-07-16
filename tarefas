@@ -1,0 +1,53 @@
+from banco import carregar_tarefas, salvar_tarefas
+
+
+def criar_tarefa(titulo, descricao):
+    tarefas = carregar_tarefas()
+
+    nova_tarefa = {
+        "id": len(tarefas) + 1,
+        "titulo": titulo,
+        "descricao": descricao,
+        "concluida": False
+    }
+
+    tarefas.append(nova_tarefa)
+    salvar_tarefas(tarefas)
+
+    return nova_tarefa
+
+
+def listar_tarefas():
+    return carregar_tarefas()
+
+
+def concluir_tarefa(id_tarefa):
+    tarefas = carregar_tarefas()
+
+    for tarefa in tarefas:
+        if tarefa["id"] == id_tarefa:
+            tarefa["concluida"] = True
+
+    salvar_tarefas(tarefas)
+
+
+def excluir_tarefa(id_tarefa):
+    tarefas = carregar_tarefas()
+
+    tarefas = [
+        tarefa for tarefa in tarefas
+        if tarefa["id"] != id_tarefa
+    ]
+
+    salvar_tarefas(tarefas)
+
+
+def editar_tarefa(id_tarefa, novo_titulo, nova_descricao):
+    tarefas = carregar_tarefas()
+
+    for tarefa in tarefas:
+        if tarefa["id"] == id_tarefa:
+            tarefa["titulo"] = novo_titulo
+            tarefa["descricao"] = nova_descricao
+
+    salvar_tarefas(tarefas)
